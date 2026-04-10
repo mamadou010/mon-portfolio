@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Mamadou Ndiaye</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar">
+        <div class="nav-logo"><a href="../index.html">MN<span>.</span></a></div>
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-lien">Accueil</a></li>
+            <li><a href="apropos.html" class="nav-lien">À propos</a></li>
+            <li><a href="competences.html" class="nav-lien">Compétences</a></li>
+            <li><a href="projets.html" class="nav-lien">Projets</a></li>
+            <li><a href="contact.html" class="nav-lien actif">Contact</a></li>
+        </ul>
+        <div class="theme-placeholder"></div>
+        <button class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- ========== EN-TÊTE DE PAGE ========== -->
+    <section class="entete-page">
+        <h1>Me <span class="couleur-accent">contacter</span></h1>
+        <p>Une question, un projet ou une collaboration ? Écrivez-moi !</p>
+    </section>
+
+    <!-- ========== INFOS DE CONTACT ========== -->
+    <section class="section-contact-infos">
+        <div class="contact-info-carte">
+            <div class="contact-icone"><i class="fas fa-envelope"></i></div>
+            <strong>Email</strong>
+            <a href="mailto:ndiayem9999@gmail.com">ndiayem9999@gmail.com</a>
+        </div>
+        <div class="contact-info-carte">
+            <div class="contact-icone"><i class="fas fa-globe"></i></div>
+            <strong>Sites web</strong>
+            <a href="https://meilleur-mixeur.com" target="_blank">meilleur-mixeur.com</a>
+        </div>
+        <div class="contact-info-carte">
+            <div class="contact-icone"><i class="fab fa-github"></i></div>
+            <strong>GitHub</strong>
+            <a href="https://github.com/mamadou010" target="_blank">Mon profil GitHub</a>
+        </div>
+    </section>
+
+    <!-- ========== FORMULAIRES (AFFICHÉS SANS JS) ========== -->
+    <section class="section-formulaires">
+
+        <!-- Formulaire 1 : Contact simple -->
+        <div class="formulaire-block" id="form-contact">
+            <h3>Formulaire de contact</h3>
+            <form action="#" method="post">
+                <div class="groupe-champ">
+                    <label for="nom">Votre nom <span class="obligatoire">*</span></label>
+                    <input type="text" id="nom" name="nom" placeholder="Ex : Harouna Ndiaye" required>
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="email">Votre email <span class="obligatoire">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="exemple@mail.com" required>
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="sujet">Sujet <span class="obligatoire">*</span></label>
+                    <input type="text" id="sujet" name="sujet" placeholder="Objet de votre message" required>
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="message">Message <span class="obligatoire">*</span></label>
+                    <textarea id="message" name="message" rows="5" placeholder="Écrivez votre message ici..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-principal btn-plein">
+                    <i class="fas fa-paper-plane"></i> Envoyer le message
+                </button>
+            </form>
+            <p class="note-form">* Ce formulaire sera connecté au serveur en PHP prochainement.</p>
+        </div>
+
+        <!-- Séparateur visuel -->
+        <div class="separateur-formulaires"></div>
+
+        <!-- Formulaire 2 : Demande de projet -->
+        <div class="formulaire-block" id="form-projet">
+            <h3>Formulaire de demande de projet</h3>
+            <form action="#" method="post">
+                <div class="groupe-champ">
+                    <label for="proj-nom">Votre nom / entreprise <span class="obligatoire">*</span></label>
+                    <input type="text" id="proj-nom" name="proj-nom" placeholder="Nom ou entreprise" required>
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="proj-email">Email de contact <span class="obligatoire">*</span></label>
+                    <input type="email" id="proj-email" name="proj-email" placeholder="contact@entreprise.com" required>
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="proj-type">Type de projet <span class="obligatoire">*</span></label>
+                    <select id="proj-type" name="proj-type" required>
+                        <option value="" disabled selected>-- Choisir un type --</option>
+                        <option value="site-vitrine">Site vitrine</option>
+                        <option value="ecommerce">Site e-commerce</option>
+                        <option value="application">Application web</option>
+                        <option value="blog">Blog / Contenu</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="proj-budget">Budget estimé</label>
+                    <select id="proj-budget" name="proj-budget">
+                        <option value="" disabled selected>-- Budget approximatif --</option>
+                        <option value="petit">Moins de 100 000 FCFA</option>
+                        <option value="moyen">100 000 – 300 000 FCFA</option>
+                        <option value="grand">Plus de 300 000 FCFA</option>
+                    </select>
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="proj-desc">Description du projet <span class="obligatoire">*</span></label>
+                    <textarea id="proj-desc" name="proj-desc" rows="5" placeholder="Décrivez votre projet, vos besoins et vos délais..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-principal btn-plein">
+                    <i class="fas fa-paper-plane"></i> Envoyer la demande
+                </button>
+            </form>
+            <p class="note-form">* Ce formulaire sera connecté au serveur en PHP prochainement.</p>
+        </div>
+
+    </section>
+
+    <!-- ========== PIED DE PAGE ========== -->
+    <footer class="footer">
+        <div class="footer-contenu">
+            <div class="footer-logo"><a href="../index.html">MN<span>.</span></a></div>
+            <div class="footer-liens">
+                <a href="apropos.html">À propos</a>
+                <a href="projets.html">Projets</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-reseaux">
+                <a href="https://github.com/mamadou010" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://meilleur-mixeur.com" target="_blank"><i class="fas fa-globe"></i></a>
+                <a href="mailto:ndiayem9999@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Mamadou Ndiaye &mdash; Tous droits réservés</p>
+        </div>
+    </footer>
+
+</body>
+</html>

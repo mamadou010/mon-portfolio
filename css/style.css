@@ -1,0 +1,1244 @@
+/* ============================================================
+   PORTFOLIO MAMADOU NDIAYE — style.css
+   ============================================================ */
+
+/* ========== VARIABLES DE COULEURS ========== */
+:root {
+    --couleur-fond:        #0f0f14;
+    --couleur-fond-alt:    #16161e;
+    --couleur-carte:       #1c1c26;
+    --couleur-bordure:     #2a2a3a;
+    --couleur-texte:       #e8e8f0;
+    --couleur-texte-doux:  #888899;
+    --couleur-accent:      #7c6af5;
+    --couleur-accent-2:    #9d8fff;
+    --couleur-accent-glow: rgba(124, 106, 245, 0.2);
+    --police-titre:        'Playfair Display', Georgia, serif;
+    --police-corps:        'Nunito', Arial, sans-serif;
+    --rayon:               12px;
+    --ombre:               0 4px 20px rgba(0, 0, 0, 0.4);
+    --hauteur-nav:         65px;
+    --transition:          0.3s ease;
+}
+
+/* ========== RESET DE BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--police-corps);
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ========== BARRE DE NAVIGATION ========== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--hauteur-nav);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    background-color: rgba(15, 15, 20, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--couleur-bordure);
+    z-index: 1000;
+}
+
+.nav-logo {
+    font-family: var(--police-titre);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--couleur-texte);
+}
+
+.nav-logo a {
+    font-family: var(--police-titre);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--couleur-texte);
+}
+
+.nav-logo span,
+.nav-logo a span {
+    color: var(--couleur-accent);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-lien {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--couleur-texte-doux);
+    transition: color var(--transition);
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.nav-lien::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--couleur-accent);
+    transition: width var(--transition);
+}
+
+.nav-lien:hover,
+.nav-lien.actif {
+    color: var(--couleur-texte);
+}
+
+.nav-lien:hover::after,
+.nav-lien.actif::after {
+    width: 100%;
+}
+
+.theme-placeholder {
+    width: 38px;
+}
+
+/* Bouton hamburger */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--couleur-texte);
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+/* ========== BOUTONS ========== */
+.btn-principal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    background-color: var(--couleur-accent);
+    color: #fff;
+    border-radius: var(--rayon);
+    font-family: var(--police-corps);
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: all var(--transition);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-principal:hover {
+    background-color: var(--couleur-accent-2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--couleur-accent-glow);
+}
+
+.btn-secondaire {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    border: 1.5px solid var(--couleur-bordure);
+    color: var(--couleur-texte);
+    border-radius: var(--rayon);
+    font-family: var(--police-corps);
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: all var(--transition);
+    cursor: pointer;
+    background: none;
+}
+
+.btn-secondaire:hover {
+    border-color: var(--couleur-accent);
+    color: var(--couleur-accent);
+    transform: translateY(-2px);
+}
+
+.btn-petit {
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    border-radius: 8px;
+}
+
+.btn-plein {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+/* ========== SECTION HERO ========== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: calc(var(--hauteur-nav) + 4rem) 8% 4rem;
+}
+
+.hero-texte {
+    flex: 1;
+    max-width: 560px;
+}
+
+.hero-salut {
+    color: var(--couleur-accent);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.hero-nom {
+    font-family: var(--police-titre);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.6rem;
+    letter-spacing: -1px;
+}
+
+.hero-titre {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--couleur-accent);
+    margin-bottom: 1.2rem;
+}
+
+.hero-description {
+    color: var(--couleur-texte-doux);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+.hero-boutons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-placeholder {
+    width: 240px;
+    height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #f0f0f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* ========== SECTION STATS ========== */
+.section-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 3rem 8%;
+    background-color: var(--couleur-fond-alt);
+    border-top: 1px solid var(--couleur-bordure);
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1rem 2rem;
+}
+
+.stat-nombre {
+    display: block;
+    font-family: var(--police-titre);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--couleur-accent);
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--couleur-texte-doux);
+}
+
+/* ========== TITRES ========== */
+.couleur-accent {
+    color: var(--couleur-accent);
+}
+
+.titre-section {
+    font-family: var(--police-titre);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.sous-titre {
+    text-align: center;
+    color: var(--couleur-texte-doux);
+    margin-bottom: 2.5rem;
+}
+
+/* ========== GRILLE APERÇU PROJETS (ACCUEIL) ========== */
+.section-projets-apercu {
+    padding: 5rem 8%;
+}
+
+.projets-apercu-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.projet-apercu-carte {
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 1.8rem;
+    text-align: center;
+    transition: all var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.projet-apercu-carte:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ombre);
+    border-color: var(--couleur-accent);
+}
+
+.projet-apercu-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--couleur-fond-alt);
+    border: 2px solid var(--couleur-accent);
+}
+
+.projet-apercu-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.projet-apercu-carte:hover .projet-apercu-image img {
+    transform: scale(1.05);
+}
+
+.projet-apercu-carte h3 {
+    font-family: var(--police-titre);
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0;
+}
+
+.projet-apercu-carte p {
+    color: var(--couleur-texte-doux);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.slide-tag {
+    padding: 0.3rem 0.9rem;
+    background-color: var(--couleur-accent-glow);
+    border: 1px solid var(--couleur-accent);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: var(--couleur-accent);
+    font-weight: 700;
+}
+
+.apercu-bouton {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* ========== EN-TÊTE DE PAGE ========== */
+.entete-page {
+    padding: calc(var(--hauteur-nav) + 3.5rem) 8% 2.5rem;
+    text-align: center;
+}
+
+.entete-page h1 {
+    font-family: var(--police-titre);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.entete-page p {
+    color: var(--couleur-texte-doux);
+    font-size: 1rem;
+}
+
+/* ========== FILTRES PAR TAGS (SANS JS) ========== */
+.section-filtres {
+    padding: 1rem 8% 2rem;
+    text-align: center;
+}
+
+.filtres-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.groupe-filtres {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.filtre-btn {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--couleur-texte-doux);
+    transition: all var(--transition);
+    cursor: pointer;
+}
+
+.filtre-btn:hover,
+.filtre-btn.active {
+    background-color: var(--couleur-accent);
+    border-color: var(--couleur-accent);
+    color: #fff;
+}
+
+/* Filtrage par catégories (CSS pur avec :target ou classes) */
+/* Par défaut, tous les projets sont affichés */
+.projet-carte {
+    display: block;
+}
+
+/* Filtrage via des ancres :target (solution sans JS) */
+.projet-carte {
+    display: block;
+}
+
+#all:target ~ .section-projets .projet-carte { display: block; }
+#web:target ~ .section-projets .web { display: block; }
+#web:target ~ .section-projets .projet-carte:not(.web) { display: none; }
+#c:target ~ .section-projets .c { display: block; }
+#c:target ~ .section-projets .projet-carte:not(.c) { display: none; }
+#embarque:target ~ .section-projets .embarque { display: block; }
+#embarque:target ~ .section-projets .projet-carte:not(.embarque) { display: none; }
+#mysql:target ~ .section-projets .mysql { display: block; }
+#mysql:target ~ .section-projets .projet-carte:not(.mysql) { display: none; }
+#seo:target ~ .section-projets .seo { display: block; }
+#seo:target ~ .section-projets .projet-carte:not(.seo) { display: none; }
+
+/* Version simplifiée : on garde tous les projets visibles par défaut */
+/* Pour une version plus propre, on utilisera les boutons avec data-filter */
+/* Ici on va utiliser une approche :hover ou garder tout visible */
+/* En l'absence de JS, on garde tous les projets visibles */
+
+/* ========== PAGE PROJETS (GRILLE) ========== */
+.section-projets {
+    padding: 1.5rem 8% 5rem;
+}
+
+.projets-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.5rem;
+}
+
+.projet-carte {
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    transition: all var(--transition);
+}
+
+.projet-carte:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ombre);
+    border-color: var(--couleur-accent);
+}
+
+.projet-image-remplace {
+    width: 100%;
+    min-height: 170px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--couleur-fond-alt);
+    aspect-ratio: 16 / 9;
+}
+
+.projet-image-remplace img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.projet-carte:hover .projet-image-remplace img {
+    transform: scale(1.02);
+}
+
+.projet-corps {
+    padding: 1.4rem;
+}
+
+.projet-corps h3 {
+    font-family: var(--police-titre);
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+}
+
+.projet-corps p {
+    font-size: 0.85rem;
+    color: var(--couleur-texte-doux);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.projet-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.tag {
+    padding: 0.2rem 0.65rem;
+    background-color: var(--couleur-accent-glow);
+    border: 1px solid rgba(124, 106, 245, 0.3);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    color: var(--couleur-accent);
+    font-weight: 700;
+}
+
+.projet-liens {
+    display: flex;
+    gap: 0.6rem;
+}
+
+/* ========== PAGE CONTACT ========== */
+.section-contact-infos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 3rem 8% 2rem;
+}
+
+.contact-info-carte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    padding: 1.5rem 2rem;
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    min-width: 180px;
+    transition: all var(--transition);
+}
+
+.contact-info-carte:hover {
+    border-color: var(--couleur-accent);
+    transform: translateY(-3px);
+}
+
+.contact-icone {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: var(--couleur-accent-glow);
+    border: 1px solid var(--couleur-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--couleur-accent);
+    font-size: 1.1rem;
+}
+
+.contact-info-carte strong {
+    font-size: 0.8rem;
+    color: var(--couleur-texte-doux);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contact-info-carte a {
+    font-size: 0.88rem;
+    transition: color var(--transition);
+}
+
+.contact-info-carte a:hover {
+    color: var(--couleur-accent);
+}
+
+/* Formulaires */
+.section-formulaires {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 8% 5rem;
+}
+
+.formulaire-block {
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.formulaire-block h3 {
+    font-family: var(--police-titre);
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.separateur-formulaires {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--couleur-accent), transparent);
+    margin: 2rem 0;
+}
+
+.groupe-champ {
+    margin-bottom: 1.2rem;
+}
+
+.groupe-champ label {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--couleur-texte);
+}
+
+.obligatoire {
+    color: var(--couleur-accent);
+}
+
+.groupe-champ input,
+.groupe-champ textarea,
+.groupe-champ select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: var(--couleur-fond-alt);
+    border: 1.5px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    color: var(--couleur-texte);
+    font-family: var(--police-corps);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color var(--transition);
+    resize: vertical;
+}
+
+.groupe-champ input:focus,
+.groupe-champ textarea:focus,
+.groupe-champ select:focus {
+    border-color: var(--couleur-accent);
+}
+
+.note-form {
+    font-size: 0.76rem;
+    color: var(--couleur-texte-doux);
+    font-style: italic;
+    margin-top: 0.8rem;
+    text-align: center;
+}
+
+/* ========== PAGE À PROPOS ========== */
+.section-presentation {
+    display: flex;
+    gap: 4rem;
+    align-items: flex-start;
+    padding: 3rem 8% 4rem;
+}
+
+.presentation-photo {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.photo-placeholder.grand {
+    width: 240px;
+    height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #f0f0f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.badge-photo {
+    position: absolute;
+    bottom: -14px;
+    right: -14px;
+    background-color: var(--couleur-accent);
+    color: #fff;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.presentation-texte h2 {
+    font-family: var(--police-titre);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.presentation-texte p {
+    color: var(--couleur-texte-doux);
+    margin-bottom: 1rem;
+    font-size: 0.97rem;
+}
+
+.infos-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.9rem;
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--couleur-texte-doux);
+}
+
+/* Timeline */
+.section-timeline {
+    padding: 4rem 8%;
+    background-color: var(--couleur-fond-alt);
+}
+
+.timeline {
+    position: relative;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--couleur-bordure);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    width: 45%;
+    padding-bottom: 3rem;
+}
+
+.timeline-item.gauche {
+    text-align: right;
+}
+
+.timeline-item.droite {
+    margin-left: 55%;
+    text-align: left;
+}
+
+.timeline-point {
+    position: absolute;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--couleur-bordure);
+    border: 3px solid var(--couleur-fond);
+}
+
+.timeline-item.gauche .timeline-point {
+    right: -32px;
+}
+
+.timeline-item.droite .timeline-point {
+    left: -32px;
+}
+
+.timeline-point.actif {
+    background-color: var(--couleur-accent);
+    box-shadow: 0 0 0 4px var(--couleur-accent-glow);
+}
+
+.timeline-contenu {
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 1.2rem 1.5rem;
+}
+
+.timeline-contenu.actif {
+    border-color: var(--couleur-accent);
+}
+
+.timeline-date {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--couleur-accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+}
+
+.timeline-contenu h3 {
+    font-family: var(--police-titre);
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.timeline-contenu p {
+    font-size: 0.85rem;
+    color: var(--couleur-texte-doux);
+}
+
+/* Expériences */
+.section-experiences {
+    padding: 4rem 8%;
+}
+
+.experiences-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.experience-carte {
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 1.8rem;
+    transition: all var(--transition);
+}
+
+.experience-carte:hover {
+    border-color: var(--couleur-accent);
+    transform: translateY(-4px);
+    box-shadow: var(--ombre);
+}
+
+.exp-icone {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--rayon);
+    background-color: var(--couleur-accent-glow);
+    border: 1px solid var(--couleur-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--couleur-accent);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.experience-carte h3 {
+    font-family: var(--police-titre);
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.exp-periode {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--couleur-accent);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.experience-carte p {
+    font-size: 0.88rem;
+    color: var(--couleur-texte-doux);
+    margin-bottom: 1rem;
+}
+
+.exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+/* ========== PAGE COMPÉTENCES ========== */
+.section-competences {
+    padding: 4rem 8%;
+}
+
+.fond-alt {
+    background-color: var(--couleur-fond-alt);
+}
+
+.competences-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+}
+
+.competence-carte {
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 1.5rem;
+    transition: all var(--transition);
+}
+
+.competence-carte:hover {
+    border-color: var(--couleur-accent);
+    transform: translateY(-3px);
+    box-shadow: var(--ombre);
+}
+
+.comp-icone {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 0.8rem;
+}
+
+.competence-carte h3 {
+    font-family: var(--police-titre);
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.competence-carte p {
+    font-size: 0.82rem;
+    color: var(--couleur-texte-doux);
+    margin-bottom: 0.8rem;
+}
+
+.barre-progression {
+    height: 4px;
+    background-color: var(--couleur-bordure);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.3rem;
+}
+
+.barre-remplissage {
+    height: 100%;
+    background: linear-gradient(90deg, var(--couleur-accent), var(--couleur-accent-2));
+    border-radius: 999px;
+    width: 0;
+    transition: width 1.2s ease;
+}
+
+.comp-pourcent {
+    font-size: 0.75rem;
+    color: var(--couleur-accent);
+    font-weight: 700;
+}
+
+/* Outils */
+.section-outils {
+    padding: 3rem 8%;
+    background-color: var(--couleur-fond-alt);
+}
+
+.outils-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+}
+
+.outil-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.2rem;
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 999px;
+    font-size: 0.88rem;
+    transition: all var(--transition);
+}
+
+.outil-badge i {
+    color: var(--couleur-accent);
+}
+
+.outil-badge:hover {
+    border-color: var(--couleur-accent);
+    color: var(--couleur-accent);
+}
+
+/* Soft skills */
+.soft-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.soft-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.2rem;
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    font-size: 0.88rem;
+    transition: all var(--transition);
+}
+
+.soft-item i {
+    color: var(--couleur-accent);
+    font-size: 0.9rem;
+}
+
+.soft-item:hover {
+    border-color: var(--couleur-accent);
+    color: var(--couleur-accent);
+}
+
+/* ========== PIED DE PAGE ========== */
+.footer {
+    background-color: var(--couleur-fond-alt);
+    border-top: 1px solid var(--couleur-bordure);
+    padding: 2.5rem 8%;
+}
+
+.footer-contenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: var(--police-titre);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.footer-logo a {
+    font-family: var(--police-titre);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--couleur-texte);
+}
+
+.footer-logo span,
+.footer-logo a span {
+    color: var(--couleur-accent);
+}
+
+.footer-liens {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-liens a {
+    font-size: 0.88rem;
+    color: var(--couleur-texte-doux);
+    transition: color var(--transition);
+}
+
+.footer-liens a:hover {
+    color: var(--couleur-accent);
+}
+
+.footer-reseaux {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.footer-reseaux a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--couleur-bordure);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--couleur-texte-doux);
+    font-size: 0.95rem;
+    transition: all var(--transition);
+}
+
+.footer-reseaux a:hover {
+    border-color: var(--couleur-accent);
+    color: var(--couleur-accent);
+    transform: translateY(-2px);
+}
+
+.footer-copy {
+    font-size: 0.8rem;
+    color: var(--couleur-texte-doux);
+}
+
+/* ========== MENU MOBILE ========== */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: calc(var(--hauteur-nav) + 2.5rem);
+    }
+
+    .hero-boutons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        display: none;
+    }
+
+    .section-presentation {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .infos-badges {
+        justify-content: center;
+    }
+
+    .timeline::before {
+        left: 16px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        margin-left: 0 !important;
+        text-align: left !important;
+        padding-left: 44px;
+    }
+
+    .timeline-item .timeline-point {
+        left: 9px !important;
+        right: auto !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .section-stats {
+        gap: 1rem;
+    }
+
+    .projets-grille,
+    .projets-apercu-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .projets-apercu-grille {
+        gap: 1.5rem;
+    }
+
+    .projet-apercu-image {
+        width: 120px;
+        height: 120px;
+    }
+
+    .section-formulaires {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero,
+    .section-projets-apercu,
+    .section-stats,
+    .section-competences,
+    .section-outils,
+    .section-projets,
+    .section-timeline,
+    .section-experiences,
+    .section-contact-infos,
+    .entete-page {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}

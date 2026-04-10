@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets - Mamadou Ndiaye</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar">
+        <div class="nav-logo"><a href="../index.html">MN<span>.</span></a></div>
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-lien">Accueil</a></li>
+            <li><a href="apropos.html" class="nav-lien">À propos</a></li>
+            <li><a href="competences.html" class="nav-lien">Compétences</a></li>
+            <li><a href="projets.html" class="nav-lien actif">Projets</a></li>
+            <li><a href="contact.html" class="nav-lien">Contact</a></li>
+        </ul>
+        <div class="theme-placeholder"></div>
+        <button class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- ========== EN-TÊTE DE PAGE ========== -->
+    <section class="entete-page">
+        <h1>Mes <span class="couleur-accent">projets</span></h1>
+        <p>Des projets académiques et personnels qui reflètent mon évolution.</p>
+    </section>
+
+    <!-- ========== FILTRES PAR TAGS (SANS JS) ========== -->
+    <section class="section-filtres">
+        <div class="filtres-wrapper">
+            <div class="groupe-filtres">
+                <a href="#" class="filtre-btn active" data-filter="all">Tous</a>
+                <a href="#" class="filtre-btn" data-filter="web">Web</a>
+                <a href="#" class="filtre-btn" data-filter="c">C</a>
+                <a href="#" class="filtre-btn" data-filter="embarque">Embarqué</a>
+                <a href="#" class="filtre-btn" data-filter="mysql">MySQL</a>
+                <a href="#" class="filtre-btn" data-filter="seo">SEO / Affiliation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GRILLE DE PROJETS ========== -->
+    <section class="section-projets">
+        <div class="projets-grille" id="projetsGrille">
+
+            <!-- Projet 1 : Portfolio HTML/CSS -->
+            <article class="projet-carte web" data-category="web">
+                <div class="projet-image-remplace">
+                    <img src="../images/Portfolio HTML CSS L1.png" alt="Portfolio HTML/CSS">
+                </div>
+                <div class="projet-corps">
+                    <h3>Portfolio HTML/CSS</h3>
+                    <p>Site portfolio responsive réalisé en Licence 1.</p>
+                    <div class="projet-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">Responsive</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 2 : Application de gestion de contacts -->
+            <article class="projet-carte c mysql" data-category="c mysql">
+                <div class="projet-image-remplace">
+                    <img src="../images/Projet en C & MySQL.png" alt="Application de gestion de contacts">
+                </div>
+                <div class="projet-corps">
+                    <h3>Application de gestion de contacts</h3>
+                    <p>Application en C et MySQL pour gérer un répertoire téléphonique.</p>
+                    <div class="projet-tags">
+                        <span class="tag">C</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">CRUD</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 3 : Poubelle intelligente -->
+            <article class="projet-carte embarque" data-category="embarque">
+                <div class="projet-image-remplace">
+                    <img src="../images/Poubelle intelligente.png" alt="Poubelle intelligente">
+                </div>
+                <div class="projet-corps">
+                    <h3>Poubelle intelligente</h3>
+                    <p>Système embarqué avec ouverture automatique par capteur.</p>
+                    <div class="projet-tags">
+                        <span class="tag">Embarqué</span>
+                        <span class="tag">Microcontrôleur</span>
+                        <span class="tag">C</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 4 : Mesure température & humidité -->
+            <article class="projet-carte embarque" data-category="embarque">
+                <div class="projet-image-remplace">
+                    <img src="../images/Mesure température & humidité.png" alt="Mesure température et humidité">
+                </div>
+                <div class="projet-corps">
+                    <h3>Mesure température & humidité</h3>
+                    <p>Système de mesure avec capteurs et microcontrôleur.</p>
+                    <div class="projet-tags">
+                        <span class="tag">Embarqué</span>
+                        <span class="tag">Capteurs</span>
+                        <span class="tag">Microcontrôleur</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 5 : Projet entrepreneurial -->
+            <article class="projet-carte" data-category="autre">
+                <div class="projet-image-remplace">
+                    <img src="../images/CARA - Centre d’Accompagnement et de Réussite Académique.png" alt="Projet entrepreneurial">
+                </div>
+                <div class="projet-corps">
+                    <h3>Projet entrepreneurial</h3>
+                    <p>Création d'un centre d'accompagnement et de réussite académique.</p>
+                    <div class="projet-tags">
+                        <span class="tag">Gestion de projet</span>
+                        <span class="tag">Travail en équipe</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 6 : Sites d'affiliation -->
+            <article class="projet-carte seo" data-category="seo">
+                <div class="projet-image-remplace">
+                    <img src="../images/Meilleurs-mixeurs & Blenders.png" alt="Sites d'affiliation">
+                </div>
+                <div class="projet-corps">
+                    <h3>Sites d'affiliation</h3>
+                    <p>Création et gestion de deux sites web d'affiliation (meilleur-mixeur.com, ...).</p>
+                    <div class="projet-tags">
+                        <span class="tag">WordPress</span>
+                        <span class="tag">SEO</span>
+                        <span class="tag">Affiliation</span>
+                    </div>
+                    <div class="projet-liens">
+                        <a href="https://meilleur-mixeur.com" target="_blank" class="btn-petit btn-principal">
+                            <i class="fas fa-external-link-alt"></i> Voir
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ========== PIED DE PAGE ========== -->
+    <footer class="footer">
+        <div class="footer-contenu">
+            <div class="footer-logo"><a href="../index.html">MN<span>.</span></a></div>
+            <div class="footer-liens">
+                <a href="apropos.html">À propos</a>
+                <a href="projets.html">Projets</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-reseaux">
+                <a href="https://github.com/mamadou010" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://meilleur-mixeur.com" target="_blank"><i class="fas fa-globe"></i></a>
+                <a href="mailto:ndiayem9999@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Mamadou Ndiaye &mdash; Tous droits réservés</p>
+        </div>
+    </footer>
+
+</body>
+</html>
